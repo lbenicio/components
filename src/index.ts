@@ -39,7 +39,9 @@ export {
   type SortableHeaderProps,
 } from "./components/data-table.js";
 export {
+  ApplicationShell,
   ManagerShell,
+  type ApplicationShellProps,
   type ManagerNavigationItem,
   type ManagerProfile,
   type ManagerShellProps,

@@ -10,3 +10,4 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 - Bootstrap a framework-neutral React component library with shared admin dashboard primitives and a configurable manager shell.
 - Add TypeScript declaration builds, package metadata, documentation, and a quality workflow for the public package.
+- Add a persisted sidebar collapse control and move the theme selector into the shell header.

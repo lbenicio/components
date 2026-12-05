@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useId,
   useState,
   type CSSProperties,
   type KeyboardEvent,
@@ -27,10 +28,11 @@ export interface ManagerNavigationItem {
   activeWhen?: readonly string[];
 }
 
-export interface ManagerShellProps {
+export interface ApplicationShellProps {
   appName: string;
   activePath?: string;
   children: ReactNode;
+  footer?: ReactNode;
   footerNote?: ReactNode;
   headerNavigation?: readonly ManagerNavigationItem[];
   linkComponent?: LinkComponent;
@@ -41,6 +43,8 @@ export interface ManagerShellProps {
   storageKey: string;
   subtitle?: string;
 }
+
+export type ManagerShellProps = ApplicationShellProps;
 
 const MIN_WIDTH = 200;
 const MAX_WIDTH = 380;
@@ -78,12 +82,14 @@ function initials(profile: ManagerProfile) {
 }
 
 function NavigationLink({
+  collapsed = false,
   item,
   linkComponent,
   onNavigate,
   pathname,
   variant,
 }: {
+  collapsed?: boolean;
   item: ManagerNavigationItem;
   linkComponent?: LinkComponent;
   onNavigate?: (href: string) => void;
@@ -93,6 +99,7 @@ function NavigationLink({
   const active = isActive(pathname, item);
   return (
     <AppLink
+      aria-label={variant === "sidebar" && collapsed ? item.label : undefined}
       aria-current={active ? "page" : undefined}
       className={classNames(
         `lbc-nav-link`,
@@ -115,20 +122,21 @@ function NavigationLink({
         onNavigate?.(item.href);
       }}
     >
-      {item.icon && (
+      {(item.icon || collapsed) && (
         <span aria-hidden="true" className="lbc-nav-icon">
-          {item.icon}
+          {item.icon ?? item.label.trim().charAt(0).toUpperCase()}
         </span>
       )}
-      {item.label}
+      <span className="lbc-nav-label">{item.label}</span>
     </AppLink>
   );
 }
 
-export function ManagerShell({
+export function ApplicationShell({
   activePath,
   appName,
   children,
+  footer,
   footerNote,
   headerNavigation,
   linkComponent,
@@ -138,7 +146,7 @@ export function ManagerShell({
   profile,
   storageKey,
   subtitle = "Private administration",
-}: ManagerShellProps) {
+}: ApplicationShellProps) {
   const [sidebarWidth, setSidebarWidth] = useState(DEFAULT_WIDTH);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>("system");
@@ -147,7 +155,7 @@ export function ManagerShell({
   const widthKey = `lbc:${storageKey}:sidebar-width`;
   const collapsedKey = `lbc:${storageKey}:sidebar-collapsed`;
   const themeKey = `lbc:${storageKey}:theme`;
-  const sidebarId = `lbc-sidebar-${storageKey.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
+  const sidebarId = useId();
 
   useEffect(() => {
     const syncPathname = () => setPathname(window.location.pathname);
@@ -230,8 +238,18 @@ export function ManagerShell({
   };
 
   return (
-    <div className={classNames("lbc-shell", sidebarCollapsed ? "is-collapsed" : undefined)} style={style}>
-      <aside aria-label={`${appName} sidebar`} className="lbc-sidebar" id={sidebarId}>
+    <div
+      className={classNames(
+        "lbc-shell",
+        sidebarCollapsed ? "is-collapsed" : undefined,
+      )}
+      style={style}
+    >
+      <aside
+        aria-label={`${appName} sidebar`}
+        className="lbc-sidebar"
+        id={sidebarId}
+      >
         <AppLink className="lbc-brand" component={linkComponent} href="/">
           <span className="lbc-brand-mark">
             {mark ?? appName.trim()[0]?.toUpperCase()}
@@ -283,7 +301,9 @@ export function ManagerShell({
           <button
             aria-controls={sidebarId}
             aria-expanded={!sidebarCollapsed}
-            aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-label={
+              sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
+            }
             className="lbc-sidebar-toggle"
             onClick={toggleSidebar}
             title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
@@ -312,7 +332,11 @@ export function ManagerShell({
               ))}
             </nav>
           )}
-          <div aria-label="Color theme" className="lbc-header-theme-picker" role="group">
+          <div
+            aria-label="Color theme"
+            className="lbc-header-theme-picker"
+            role="group"
+          >
             {(["light", "dark", "system"] as const).map((mode) => (
               <button
                 aria-label={`${mode[0]?.toUpperCase()}${mode.slice(1)} theme`}
@@ -352,10 +376,16 @@ export function ManagerShell({
         </header>
         <div className="lbc-content">{children}</div>
         <footer className="lbc-footer">
-          {footerNote && <span>{footerNote}</span>}
-          <span>© {new Date().getFullYear()}</span>
+          {footer ?? (
+            <>
+              {footerNote && <span>{footerNote}</span>}
+              <span>© {new Date().getFullYear()}</span>
+            </>
+          )}
         </footer>
       </main>
     </div>
   );
 }
+
+export const ManagerShell = ApplicationShell;

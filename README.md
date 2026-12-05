@@ -1,6 +1,6 @@
 # @lbenicio/components
 
-Shared, accessible React components for the lbenicio web applications. The package is framework-neutral: it does not depend on Next.js, Cloudflare, or a router. Apps can use the primitives independently or adopt `ManagerShell` for the common private-dashboard layout.
+Shared, accessible React components for the lbenicio web applications. The package is framework-neutral: it does not depend on Next.js, Cloudflare, or a router. Apps can use the primitives independently or adopt `ApplicationShell` for the common dashboard layout.
 
 ## Status
 
@@ -91,25 +91,26 @@ The stylesheet uses namespaced `--lbc-*` design tokens and `lbc-*` classes. Over
 
 ## Manager shell
 
-`ManagerShell` provides the shared dashboard frame, profile display, responsive navigation, system/light/dark selection, and a keyboard-accessible resizable sidebar. Its preferences are stored in localStorage under the supplied `storageKey`, so each app should use a distinct value. The component uses plain anchors by default. Pass the app's router link component from a client-side wrapper to preserve client navigation. For Next.js, keep the wrapper in a client module so the link component does not cross a Server Component boundary:
+`ApplicationShell` provides the shared dashboard frame, profile display, responsive navigation, header theme switcher, collapsible and resizable sidebar, and footer. Theme, collapse, and width preferences are stored in localStorage under the supplied `storageKey`, so each app should use a distinct value. Use `footer` for custom footer content or `footerNote` to add a note beside the default copyright year. `ManagerShell` remains an alias for the same component. The shell uses plain anchors by default. Pass the app's router link component from a client-side wrapper to preserve client navigation. For Next.js, keep the wrapper in a client module so the link component does not cross a Server Component boundary:
 
 ```tsx
 "use client";
 
 import Link from "next/link";
-import { ManagerShell, type ManagerShellProps } from "@lbenicio/components";
+import {
+  ApplicationShell,
+  type ApplicationShellProps,
+} from "@lbenicio/components";
 
-export function AppManagerShell(
-  props: Omit<ManagerShellProps, "linkComponent">,
-) {
-  return <ManagerShell {...props} linkComponent={Link} />;
+export function AppShell(props: Omit<ApplicationShellProps, "linkComponent">) {
+  return <ApplicationShell {...props} linkComponent={Link} />;
 }
 ```
 
 An app layout can then pass its own branding, Access profile, and route definitions:
 
 ```tsx
-<AppManagerShell
+<AppShell
   appName="Contact desk"
   storageKey="manager-contact"
   profile={{ name, email, username, picture }}
@@ -120,7 +121,7 @@ An app layout can then pass its own branding, Access profile, and route definiti
   footerNote="Private contact records · Access restricted"
 >
   {children}
-</AppManagerShell>
+</AppShell>
 ```
 
 The profile fields are display-only. Continue to enforce authentication and authorization in the application and API; this UI package does not provide access control.
@@ -132,7 +133,7 @@ The profile fields are display-only. Continue to enforce authentication and auth
 - `FilterBar` and `FilterActions` for URL-backed search and filtering forms.
 - `Table` primitives and `SortableHeader` for semantic, accessible lists.
 - `Pagination` for URL-backed previous/next navigation and result counts.
-- `ManagerShell` for reusable private admin navigation and account layout.
+- `ApplicationShell` (`ManagerShell` alias) for reusable navigation, theming, and account layout.
 
 Components accept native element props where useful. Buttons default to `type="button"`; submit buttons should set `type="submit"`. Sort and pagination URLs are provided by the app so query parameters and routing rules remain owned by the app.
 
