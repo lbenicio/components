@@ -6,10 +6,12 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-05
+
 ### Changed
 
-- Remove the shell title and subtitle from the top bar, group theme selection with the profile controls, and move sidebar collapse to the sidebar footer.
-- Remove the optional sidebar warning note from the application shell.
+- Hide the application title and subtitle in the top bar and group theme controls with the user profile.
+- Move sidebar collapse to the sidebar footer and remove the optional warning note.
 
 ## [0.1.0] - 2026-12-05
 
@@ -19,5 +21,6 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 - Add TypeScript declaration builds, package metadata, documentation, and a quality workflow for the public package.
 - Add a persisted sidebar collapse control and move the theme selector into the shell header.
 
-[Unreleased]: https://github.com/lbenicio/components/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/lbenicio/components/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/lbenicio/components/releases/tag/v0.2.0
 [0.1.0]: https://github.com/lbenicio/components/releases/tag/v0.1.0

@@ -4,16 +4,10 @@ Shared, accessible React components for the lbenicio web applications. The packa
 
 ## Installation
 
-Version `0.1.0` is published on npm. Install the package with:
+The `0.2.0` release is prepared in this repository. After publishing it, install with:
 
 ```sh
-npm install @lbenicio/components
-```
-
-For a GitHub-based install, pin the release tag rather than the moving `main` branch:
-
-```sh
-npm install github:lbenicio/components#v0.1.0
+npm install @lbenicio/components@0.2.0
 ```
 
 React 18.2 and React 19 are supported as peer dependencies. The consuming application supplies React and its router.
