@@ -1,0 +1,16 @@
+{
+  "name": "lbenicio-components",
+  "version": "0.1.0",
+  "description": "",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "deps:install": "npm install --verbose --no-fund",
+    "deps:update": "npm-check-updates -u && npm run deps:install"
+  },
+  "devDependencies": {
+    "npm-check-updates": "^23.1.1"
+  },
+  "type": "module",
+  "main": "index.js",
+  "author": "Leonardo Benicio"
+}
