@@ -6,6 +6,11 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 ## [Unreleased]
 
+### Changed
+
+- Remove the shell title and subtitle from the top bar, group theme selection with the profile controls, and move sidebar collapse to the sidebar footer.
+- Remove the optional sidebar warning note from the application shell.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

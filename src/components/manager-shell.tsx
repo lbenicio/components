@@ -38,7 +38,6 @@ export interface ApplicationShellProps {
   linkComponent?: LinkComponent;
   mark?: ReactNode;
   navigation: readonly ManagerNavigationItem[];
-  note?: ReactNode;
   profile: ManagerProfile;
   storageKey: string;
   subtitle?: string;
@@ -142,7 +141,6 @@ export function ApplicationShell({
   linkComponent,
   mark,
   navigation,
-  note,
   profile,
   storageKey,
   subtitle = "Private administration",
@@ -272,7 +270,21 @@ export function ApplicationShell({
             />
           ))}
         </nav>
-        {note && <p className="lbc-sidebar-note">{note}</p>}
+        <div className="lbc-sidebar-footer">
+          <button
+            aria-controls={sidebarId}
+            aria-expanded={!sidebarCollapsed}
+            aria-label={
+              sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
+            }
+            className="lbc-sidebar-toggle"
+            onClick={toggleSidebar}
+            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            type="button"
+          >
+            <span aria-hidden="true">{sidebarCollapsed ? "»" : "«"}</span>
+          </button>
+        </div>
         <div
           aria-label="Resize sidebar"
           aria-orientation="vertical"
@@ -298,23 +310,6 @@ export function ApplicationShell({
       </aside>
       <main className="lbc-main">
         <header className="lbc-topbar">
-          <button
-            aria-controls={sidebarId}
-            aria-expanded={!sidebarCollapsed}
-            aria-label={
-              sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
-            }
-            className="lbc-sidebar-toggle"
-            onClick={toggleSidebar}
-            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            type="button"
-          >
-            <span aria-hidden="true">{sidebarCollapsed ? "»" : "«"}</span>
-          </button>
-          <div className="lbc-topbar-context">
-            <strong>{appName}</strong>
-            <span>{subtitle}</span>
-          </div>
           {headerNavigation && (
             <nav
               aria-label="Primary navigation"
@@ -332,46 +327,48 @@ export function ApplicationShell({
               ))}
             </nav>
           )}
-          <div
-            aria-label="Color theme"
-            className="lbc-header-theme-picker"
-            role="group"
-          >
-            {(["light", "dark", "system"] as const).map((mode) => (
-              <button
-                aria-label={`${mode[0]?.toUpperCase()}${mode.slice(1)} theme`}
-                aria-pressed={theme === mode}
-                className="lbc-header-theme-option"
-                key={mode}
-                onClick={() => chooseTheme(mode)}
-                title={`${mode[0]?.toUpperCase()}${mode.slice(1)} theme`}
-                type="button"
-              >
-                <span aria-hidden="true">
-                  {mode === "light" ? "☼" : mode === "dark" ? "☾" : "◐"}
-                </span>
-              </button>
-            ))}
-          </div>
-          <div className="lbc-account" title={profile.username || undefined}>
-            <span aria-hidden="true" className="lbc-avatar">
-              <span className="lbc-avatar-fallback">{initials(profile)}</span>
-              {profile.picture && (
-                <img
-                  alt=""
-                  className="lbc-avatar-image"
-                  referrerPolicy="no-referrer"
-                  src={profile.picture}
-                  onError={(event) => {
-                    event.currentTarget.hidden = true;
-                  }}
-                />
-              )}
-            </span>
-            <span className="lbc-account-details">
-              <strong>{displayName}</strong>
-              {profile.email && <small>{profile.email}</small>}
-            </span>
+          <div className="lbc-user-controls">
+            <div
+              aria-label="Color theme"
+              className="lbc-header-theme-picker"
+              role="group"
+            >
+              {(["light", "dark", "system"] as const).map((mode) => (
+                <button
+                  aria-label={`${mode[0]?.toUpperCase()}${mode.slice(1)} theme`}
+                  aria-pressed={theme === mode}
+                  className="lbc-header-theme-option"
+                  key={mode}
+                  onClick={() => chooseTheme(mode)}
+                  title={`${mode[0]?.toUpperCase()}${mode.slice(1)} theme`}
+                  type="button"
+                >
+                  <span aria-hidden="true">
+                    {mode === "light" ? "☼" : mode === "dark" ? "☾" : "◐"}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="lbc-account" title={profile.username || undefined}>
+              <span aria-hidden="true" className="lbc-avatar">
+                <span className="lbc-avatar-fallback">{initials(profile)}</span>
+                {profile.picture && (
+                  <img
+                    alt=""
+                    className="lbc-avatar-image"
+                    referrerPolicy="no-referrer"
+                    src={profile.picture}
+                    onError={(event) => {
+                      event.currentTarget.hidden = true;
+                    }}
+                  />
+                )}
+              </span>
+              <span className="lbc-account-details">
+                <strong>{displayName}</strong>
+                {profile.email && <small>{profile.email}</small>}
+              </span>
+            </div>
           </div>
         </header>
         <div className="lbc-content">{children}</div>
