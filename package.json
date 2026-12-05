@@ -7,9 +7,35 @@
     "deps:install": "npm install --verbose --no-fund",
     "deps:update": "npm-check-updates -u && npm run deps:install"
   },
-  "devDependencies": {
-    "npm-check-updates": "^23.1.1"
-  },
+  "dependencies": {
+		"@vinext/cloudflare": "1.5.0",
+		"jose": "6.2.19",
+		"marked": "18.4.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"react-server-dom-webpack": "19.3.1",
+		"sanitize-html": "2.18.2",
+		"vinext": "1.4.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "2.0.0-rc.9",
+		"@tailwindcss/postcss": "4.3.5",
+		"@types/node": "26.6.11",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"@types/sanitize-html": "2.16.2",
+		"@vitejs/plugin-react": "6.3.1",
+		"@vitejs/plugin-rsc": "0.5.41",
+		"cf": "1.0.0-rc.7",
+		"npm-check-updates": "^23.1.1",
+		"tailwindcss": "4.3.5",
+		"typescript": "7.0.2",
+		"vite": "8.3.3"
+	},
+	"overrides": {
+		"fflate": "^0.7.5",
+		"ws": "^8.23.0"
+	},
   "type": "module",
   "main": "index.js",
   "author": "Leonardo Benicio"
