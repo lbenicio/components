@@ -140,11 +140,14 @@ export function ManagerShell({
   subtitle = "Private administration",
 }: ManagerShellProps) {
   const [sidebarWidth, setSidebarWidth] = useState(DEFAULT_WIDTH);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>("system");
   const [resizing, setResizing] = useState(false);
   const [pathname, setPathname] = useState("");
   const widthKey = `lbc:${storageKey}:sidebar-width`;
+  const collapsedKey = `lbc:${storageKey}:sidebar-collapsed`;
   const themeKey = `lbc:${storageKey}:theme`;
+  const sidebarId = `lbc-sidebar-${storageKey.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
 
   useEffect(() => {
     const syncPathname = () => setPathname(window.location.pathname);
@@ -154,6 +157,7 @@ export function ManagerShell({
       const storedWidth = Number(window.localStorage.getItem(widthKey));
       if (Number.isFinite(storedWidth) && storedWidth > 0)
         setSidebarWidth(clampWidth(storedWidth));
+      setSidebarCollapsed(window.localStorage.getItem(collapsedKey) === "true");
       const storedTheme = readTheme(window.localStorage.getItem(themeKey));
       setTheme(storedTheme);
       applyTheme(storedTheme);
@@ -161,7 +165,7 @@ export function ManagerShell({
       applyTheme("system");
     }
     return () => window.removeEventListener("popstate", syncPathname);
-  }, [themeKey, widthKey]);
+  }, [collapsedKey, themeKey, widthKey]);
 
   useEffect(() => {
     if (theme !== "system") return;
@@ -191,6 +195,16 @@ export function ManagerShell({
     }
   }
 
+  function toggleSidebar() {
+    const next = !sidebarCollapsed;
+    setSidebarCollapsed(next);
+    try {
+      window.localStorage.setItem(collapsedKey, String(next));
+    } catch {
+      // The sidebar remains usable if browser storage is unavailable.
+    }
+  }
+
   function startResize(event: PointerEvent<HTMLDivElement>) {
     if (window.innerWidth <= 640) return;
     event.preventDefault();
@@ -216,8 +230,8 @@ export function ManagerShell({
   };
 
   return (
-    <div className="lbc-shell" style={style}>
-      <aside className="lbc-sidebar">
+    <div className={classNames("lbc-shell", sidebarCollapsed ? "is-collapsed" : undefined)} style={style}>
+      <aside aria-label={`${appName} sidebar`} className="lbc-sidebar" id={sidebarId}>
         <AppLink className="lbc-brand" component={linkComponent} href="/">
           <span className="lbc-brand-mark">
             {mark ?? appName.trim()[0]?.toUpperCase()}
@@ -235,26 +249,11 @@ export function ManagerShell({
               linkComponent={linkComponent}
               onNavigate={handleNavigate}
               pathname={currentPath}
+              collapsed={sidebarCollapsed}
               variant="sidebar"
             />
           ))}
         </nav>
-        <div className="lbc-theme-picker" role="group" aria-label="Color theme">
-          {(["light", "dark", "system"] as const).map((mode) => (
-            <button
-              aria-pressed={theme === mode}
-              className="lbc-theme-option"
-              key={mode}
-              onClick={() => chooseTheme(mode)}
-              type="button"
-            >
-              <span aria-hidden="true">
-                {mode === "light" ? "☼" : mode === "dark" ? "☾" : "◐"}
-              </span>
-              {mode}
-            </button>
-          ))}
-        </div>
         {note && <p className="lbc-sidebar-note">{note}</p>}
         <div
           aria-label="Resize sidebar"
@@ -281,6 +280,17 @@ export function ManagerShell({
       </aside>
       <main className="lbc-main">
         <header className="lbc-topbar">
+          <button
+            aria-controls={sidebarId}
+            aria-expanded={!sidebarCollapsed}
+            aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="lbc-sidebar-toggle"
+            onClick={toggleSidebar}
+            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            type="button"
+          >
+            <span aria-hidden="true">{sidebarCollapsed ? "»" : "«"}</span>
+          </button>
           <div className="lbc-topbar-context">
             <strong>{appName}</strong>
             <span>{subtitle}</span>
@@ -302,6 +312,23 @@ export function ManagerShell({
               ))}
             </nav>
           )}
+          <div aria-label="Color theme" className="lbc-header-theme-picker" role="group">
+            {(["light", "dark", "system"] as const).map((mode) => (
+              <button
+                aria-label={`${mode[0]?.toUpperCase()}${mode.slice(1)} theme`}
+                aria-pressed={theme === mode}
+                className="lbc-header-theme-option"
+                key={mode}
+                onClick={() => chooseTheme(mode)}
+                title={`${mode[0]?.toUpperCase()}${mode.slice(1)} theme`}
+                type="button"
+              >
+                <span aria-hidden="true">
+                  {mode === "light" ? "☼" : mode === "dark" ? "☾" : "◐"}
+                </span>
+              </button>
+            ))}
+          </div>
           <div className="lbc-account" title={profile.username || undefined}>
             <span aria-hidden="true" className="lbc-avatar">
               <span className="lbc-avatar-fallback">{initials(profile)}</span>
