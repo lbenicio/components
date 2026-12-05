@@ -2,18 +2,18 @@
 
 Shared, accessible React components for the lbenicio web applications. The package is framework-neutral: it does not depend on Next.js, Cloudflare, or a router. Apps can use the primitives independently or adopt `ApplicationShell` for the common dashboard layout.
 
-## Status
+## Installation
 
-The package is being prepared for its first public release. After a release is published, install a tagged version:
+Version `0.1.0` is published on npm. Install the package with:
 
 ```sh
 npm install @lbenicio/components
 ```
 
-For a GitHub-based install, pin a release tag or commit rather than the moving `main` branch:
+For a GitHub-based install, pin the release tag rather than the moving `main` branch:
 
 ```sh
-npm install github:lbenicio/components#<release-tag>
+npm install github:lbenicio/components#v0.1.0
 ```
 
 React 18.2 and React 19 are supported as peer dependencies. The consuming application supplies React and its router.
