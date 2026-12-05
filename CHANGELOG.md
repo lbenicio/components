@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file. This project follows the "Keep a Changelog" format and adheres to Semantic Versioning.
 
-Full changelog: <https://github.com/lbenicio/lbenicio.github.io/commits/main>
+Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 ## [Unreleased]
+
+### Added
+
+- Bootstrap a framework-neutral React component library with shared admin dashboard primitives and a configurable manager shell.
+- Add TypeScript declaration builds, package metadata, documentation, and a quality workflow for the public package.

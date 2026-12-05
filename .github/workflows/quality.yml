@@ -1,0 +1,93 @@
+name: Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: Format check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Check formatting
+        run: npx --yes prettier@3.10.1 --check .
+
+  typecheck:
+    name: TypeScript analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Check TypeScript types
+        run: npm run typecheck
+
+  build:
+    name: Package build
+    needs: typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Build ESM, declarations, and CSS
+        run: npm run build
+      - name: Inspect package contents
+        run: npm pack --dry-run
+
+  summary:
+    name: Quality summary
+    if: always()
+    needs: [format, typecheck, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write workflow summary
+        env:
+          FORMAT_RESULT: ${{ needs.format.result }}
+          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: |
+          {
+            echo '## Component library quality checks'
+            echo
+            echo '| Check | Result |'
+            echo '| --- | --- |'
+            echo "| Formatting | ${FORMAT_RESULT} |"
+            echo "| TypeScript | ${TYPECHECK_RESULT} |"
+            echo "| Package build | ${BUILD_RESULT} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "$FORMAT_RESULT" = success
+          test "$TYPECHECK_RESULT" = success
+          test "$BUILD_RESULT" = success

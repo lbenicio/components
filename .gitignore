@@ -1,3 +1,10 @@
-
 node_modules/
+dist/
+*.tgz
+*.tsbuildinfo
+*.log
+*.pem
+*.key
+.env*
+!.env.example
 .DS_Store

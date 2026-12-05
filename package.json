@@ -1,42 +1,48 @@
 {
-  "name": "lbenicio-components",
+  "name": "@lbenicio/components",
   "version": "0.1.0",
-  "description": "",
+  "description": "Accessible, framework-neutral React components for web applications.",
   "license": "GPL-3.0-only",
-  "scripts": {
-    "deps:install": "npm install --verbose --no-fund",
-    "deps:update": "npm-check-updates -u && npm run deps:install"
-  },
-  "dependencies": {
-		"@vinext/cloudflare": "1.5.0",
-		"jose": "6.2.19",
-		"marked": "18.4.0",
-		"react": "19.3.1",
-		"react-dom": "19.3.1",
-		"react-server-dom-webpack": "19.3.1",
-		"sanitize-html": "2.18.2",
-		"vinext": "1.4.7"
-	},
-	"devDependencies": {
-		"@cloudflare/vite-plugin": "2.0.0-rc.9",
-		"@tailwindcss/postcss": "4.3.5",
-		"@types/node": "26.6.11",
-		"@types/react": "19.3.3",
-		"@types/react-dom": "19.3.0",
-		"@types/sanitize-html": "2.16.2",
-		"@vitejs/plugin-react": "6.3.1",
-		"@vitejs/plugin-rsc": "0.5.41",
-		"cf": "1.0.0-rc.7",
-		"npm-check-updates": "^23.1.1",
-		"tailwindcss": "4.3.5",
-		"typescript": "7.0.2",
-		"vite": "8.3.3"
-	},
-	"overrides": {
-		"fflate": "^0.7.5",
-		"ws": "^8.23.0"
-	},
   "type": "module",
-  "main": "index.js",
-  "author": "Leonardo Benicio"
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "LICENSE.txt",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lbenicio/components.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0 <20.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json && node scripts/copy-assets.mjs",
+    "clean": "node -e \"import('node:fs').then(({rmSync}) => rmSync('dist', {recursive:true, force:true}))\"",
+    "dev": "npm run build && tsc --project tsconfig.json --watch --preserveWatchOutput",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  }
 }
