@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { classNames } from "../lib/class-names.js";
 
 export interface SearchableDropdownOption {
@@ -74,7 +68,8 @@ export function SearchableDropdown({
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("pointerdown", closeOnOutsidePointer);
-    return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
+    return () =>
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
   }, [open]);
 
   function choose(nextValue: string) {
@@ -87,18 +82,20 @@ export function SearchableDropdown({
 
   function moveOptionFocus(event: KeyboardEvent<HTMLElement>) {
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-    const optionButtons = listRef.current?.querySelectorAll<HTMLButtonElement>(
-      '[role="option"]',
-    );
+    const optionButtons =
+      listRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]');
     if (!optionButtons?.length) return;
     event.preventDefault();
     const activeIndex = Array.from(optionButtons).indexOf(
       document.activeElement as HTMLButtonElement,
     );
     const step = event.key === "ArrowDown" ? 1 : -1;
-    const nextIndex = activeIndex < 0
-      ? step > 0 ? 0 : optionButtons.length - 1
-      : (activeIndex + step + optionButtons.length) % optionButtons.length;
+    const nextIndex =
+      activeIndex < 0
+        ? step > 0
+          ? 0
+          : optionButtons.length - 1
+        : (activeIndex + step + optionButtons.length) % optionButtons.length;
     optionButtons[nextIndex]?.focus();
   }
 
@@ -126,7 +123,9 @@ export function SearchableDropdown({
         <span className={selected ? undefined : "is-placeholder"}>
           {selected?.label ?? placeholder}
         </span>
-        <span aria-hidden="true" className="lbc-search-dropdown-chevron">⌄</span>
+        <span aria-hidden="true" className="lbc-search-dropdown-chevron">
+          ⌄
+        </span>
       </button>
       {open && (
         <div
@@ -173,7 +172,9 @@ export function SearchableDropdown({
                   type="button"
                 >
                   <span>{option.label}</span>
-                  {option.value === selectedValue && <span aria-hidden="true">✓</span>}
+                  {option.value === selectedValue && (
+                    <span aria-hidden="true">✓</span>
+                  )}
                 </button>
               ))
             )}

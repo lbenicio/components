@@ -81,7 +81,11 @@ export function Pagination({
           <div className="lbc-pagination-size-options">
             {pageSizeOptions.map((size) =>
               size === safePageSize ? (
-                <span aria-current="true" className="lbc-page-size-current" key={size}>
+                <span
+                  aria-current="true"
+                  className="lbc-page-size-current"
+                  key={size}
+                >
                   {size}
                 </span>
               ) : (

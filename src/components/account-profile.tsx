@@ -21,7 +21,9 @@ export function AccountProfile({ profile }: { profile: ManagerProfile }) {
       "Email verification",
       profile.emailVerified === null || profile.emailVerified === undefined
         ? "Not shared"
-        : profile.emailVerified ? "Verified" : "Not verified",
+        : profile.emailVerified
+          ? "Verified"
+          : "Not verified",
     ],
     ["Username", profile.username || "Not shared"],
     ["Identity provider", profile.identityProvider ?? "Not shared"],
@@ -36,7 +38,8 @@ export function AccountProfile({ profile }: { profile: ManagerProfile }) {
     ["Signed in", formatTimestamp(profile.issuedAt)],
     ["Session expires", formatTimestamp(profile.expiresAt)],
   ] as const;
-  const name = profile.name.trim() || profile.email || profile.username || "Account";
+  const name =
+    profile.name.trim() || profile.email || profile.username || "Account";
 
   return (
     <div className="lbc-account-page">
@@ -60,7 +63,10 @@ export function AccountProfile({ profile }: { profile: ManagerProfile }) {
               src={profile.picture}
             />
           ) : (
-            <span aria-hidden="true" className="lbc-account-profile-avatar is-fallback">
+            <span
+              aria-hidden="true"
+              className="lbc-account-profile-avatar is-fallback"
+            >
               {(name[0] || "A").toUpperCase()}
             </span>
           )}
@@ -78,7 +84,9 @@ export function AccountProfile({ profile }: { profile: ManagerProfile }) {
           ))}
         </dl>
         <p className="lbc-account-profile-note">
-          These fields reflect claims available in the verified Access identity token. Optional claims depend on your identity provider; the token itself is never displayed.
+          These fields reflect claims available in the verified Access identity
+          token. Optional claims depend on your identity provider; the token
+          itself is never displayed.
         </p>
       </Card>
     </div>

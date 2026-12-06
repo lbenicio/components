@@ -26,10 +26,19 @@ export function MarkAllNotificationsRead() {
 
   return (
     <span className="lbc-notification-mark-all-wrap">
-      <Button disabled={pending} onClick={markAllRead} type="button" variant="secondary">
+      <Button
+        disabled={pending}
+        onClick={markAllRead}
+        type="button"
+        variant="secondary"
+      >
         {pending ? "Updating…" : "Mark all as read"}
       </Button>
-      {error && <span className="lbc-notification-mark-all-error" role="alert">{error}</span>}
+      {error && (
+        <span className="lbc-notification-mark-all-error" role="alert">
+          {error}
+        </span>
+      )}
     </span>
   );
 }

@@ -56,18 +56,19 @@ export function DropdownMenu({
       const menuRect = menuRef.current?.getBoundingClientRect();
       if (!triggerRect || !menuRect) return;
 
-      const leftCandidate = align === "end"
-        ? triggerRect.right - menuRect.width
-        : triggerRect.left;
+      const leftCandidate =
+        align === "end" ? triggerRect.right - menuRect.width : triggerRect.left;
       const left = Math.max(
         EDGE_GAP,
         Math.min(leftCandidate, window.innerWidth - menuRect.width - EDGE_GAP),
       );
       const below = triggerRect.bottom + TRIGGER_GAP;
       const above = triggerRect.top - menuRect.height - TRIGGER_GAP;
-      const top = below + menuRect.height <= window.innerHeight - EDGE_GAP || above < EDGE_GAP
-        ? Math.min(below, window.innerHeight - menuRect.height - EDGE_GAP)
-        : above;
+      const top =
+        below + menuRect.height <= window.innerHeight - EDGE_GAP ||
+        above < EDGE_GAP
+          ? Math.min(below, window.innerHeight - menuRect.height - EDGE_GAP)
+          : above;
       setPosition({ top: Math.max(EDGE_GAP, top), left });
     };
 
@@ -119,13 +120,17 @@ export function DropdownMenu({
     const currentIndex = Array.from(menuItems).indexOf(
       document.activeElement as HTMLElement,
     );
-    const nextIndex = event.key === "Home"
-      ? 0
-      : event.key === "End"
-        ? menuItems.length - 1
-        : currentIndex < 0
-          ? 0
-          : (currentIndex + (event.key === "ArrowDown" ? 1 : -1) + menuItems.length) % menuItems.length;
+    const nextIndex =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? menuItems.length - 1
+          : currentIndex < 0
+            ? 0
+            : (currentIndex +
+                (event.key === "ArrowDown" ? 1 : -1) +
+                menuItems.length) %
+              menuItems.length;
     menuItems[nextIndex]?.focus();
   }
 
@@ -152,40 +157,42 @@ export function DropdownMenu({
       >
         {trigger}
       </button>
-      {open && typeof document !== "undefined" && createPortal(
-        <div
-          className="lbc-dropdown-menu"
-          id={menuId}
-          onKeyDown={moveFocus}
-          ref={menuRef}
-          role="menu"
-          aria-label={menuLabel}
-          style={{
-            left: position?.left ?? 0,
-            top: position?.top ?? 0,
-            visibility: position ? "visible" : "hidden",
-          }}
-        >
-          {items.map((item) => (
-            <AppLink
-              aria-current={undefined}
-              className={classNames(
-                "lbc-dropdown-menu-item",
-                item.tone === "danger" ? "is-danger" : undefined,
-              )}
-              component={linkComponent}
-              href={item.href}
-              key={`${item.href}:${item.label}`}
-              onClick={() => setOpen(false)}
-              role="menuitem"
-              tabIndex={-1}
-            >
-              {item.label}
-            </AppLink>
-          ))}
-        </div>,
-        document.body,
-      )}
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="lbc-dropdown-menu"
+            id={menuId}
+            onKeyDown={moveFocus}
+            ref={menuRef}
+            role="menu"
+            aria-label={menuLabel}
+            style={{
+              left: position?.left ?? 0,
+              top: position?.top ?? 0,
+              visibility: position ? "visible" : "hidden",
+            }}
+          >
+            {items.map((item) => (
+              <AppLink
+                aria-current={undefined}
+                className={classNames(
+                  "lbc-dropdown-menu-item",
+                  item.tone === "danger" ? "is-danger" : undefined,
+                )}
+                component={linkComponent}
+                href={item.href}
+                key={`${item.href}:${item.label}`}
+                onClick={() => setOpen(false)}
+                role="menuitem"
+                tabIndex={-1}
+              >
+                {item.label}
+              </AppLink>
+            ))}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

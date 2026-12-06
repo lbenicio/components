@@ -351,7 +351,9 @@ export function ApplicationShell({
             </nav>
           )}
           <div className="lbc-user-controls">
-            {headerActions && <div className="lbc-header-actions">{headerActions}</div>}
+            {headerActions && (
+              <div className="lbc-header-actions">{headerActions}</div>
+            )}
             <div
               aria-label="Color theme"
               className="lbc-header-theme-picker"
@@ -392,7 +394,9 @@ export function ApplicationShell({
               trigger={
                 <>
                   <span aria-hidden="true" className="lbc-avatar">
-                    <span className="lbc-avatar-fallback">{initials(profile)}</span>
+                    <span className="lbc-avatar-fallback">
+                      {initials(profile)}
+                    </span>
                     {profile.picture && (
                       <img
                         alt=""
@@ -409,7 +413,9 @@ export function ApplicationShell({
                     <strong>{displayName}</strong>
                     {profile.email && <small>{profile.email}</small>}
                   </span>
-                  <span aria-hidden="true" className="lbc-account-chevron">⌄</span>
+                  <span aria-hidden="true" className="lbc-account-chevron">
+                    ⌄
+                  </span>
                 </>
               }
               triggerClassName="lbc-account"
@@ -428,8 +434,12 @@ export function ApplicationShell({
                 </span>
               </span>
               <div className="lbc-footer-meta">
-                {footerNote && <span className="lbc-footer-note">{footerNote}</span>}
-                <span>© {new Date().getFullYear()} {appName}</span>
+                {footerNote && (
+                  <span className="lbc-footer-note">{footerNote}</span>
+                )}
+                <span>
+                  © {new Date().getFullYear()} {appName}
+                </span>
               </div>
             </>
           )}
