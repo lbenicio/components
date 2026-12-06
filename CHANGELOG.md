@@ -6,6 +6,13 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 ## [Unreleased]
 
+
+## [0.4.0] - 2026-12-06
+
+### Added
+
+- feat(components): add dropdown menu and account profile
+
 ## [0.3.2] - 2026-12-06
 
 ### Added
