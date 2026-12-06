@@ -6,16 +6,21 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-06
+
 ### Added
 
+- Add a searchable, scrollable dropdown for long option lists and a reusable notification bell.
+- Add a bulk mark-all-as-read action for notification centers.
 - Build package artifacts when installing the component library from its public Git repository.
-- Add a searchable, scrollable dropdown for long option lists.
-- Add page-size controls to the shared pagination component.
 
 ### Changed
 
+- Match searchable dropdown height to other form controls.
 - Center shared modal dialogs and keep filter search fields alongside the filters.
-- Place the theme selector beside the signed-in user in the application header.
+- Use app logos in the sidebar and make the collapse control explicit.
+- Improve the shared application footer and place theme controls beside the signed-in user.
+- Add page-size controls to the shared pagination component.
 
 ## [0.2.0] - 2026-12-05
 
@@ -32,6 +37,7 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 - Add TypeScript declaration builds, package metadata, documentation, and a quality workflow for the public package.
 - Add a persisted sidebar collapse control and move the theme selector into the shell header.
 
-[Unreleased]: https://github.com/lbenicio/components/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/lbenicio/components/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/lbenicio/components/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/lbenicio/components/releases/tag/v0.2.0
 [0.1.0]: https://github.com/lbenicio/components/releases/tag/v0.1.0

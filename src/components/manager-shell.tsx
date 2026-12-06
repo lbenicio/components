@@ -34,6 +34,7 @@ export interface ApplicationShellProps {
   children: ReactNode;
   footer?: ReactNode;
   footerNote?: ReactNode;
+  headerActions?: ReactNode;
   headerNavigation?: readonly ManagerNavigationItem[];
   linkComponent?: LinkComponent;
   mark?: ReactNode;
@@ -137,6 +138,7 @@ export function ApplicationShell({
   children,
   footer,
   footerNote,
+  headerActions,
   headerNavigation,
   linkComponent,
   mark,
@@ -282,7 +284,20 @@ export function ApplicationShell({
             title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             type="button"
           >
-            <span aria-hidden="true">{sidebarCollapsed ? "»" : "«"}</span>
+            <span aria-hidden="true" className="lbc-sidebar-toggle-icon">
+              <svg fill="none" viewBox="0 0 20 20">
+                <path
+                  d={sidebarCollapsed ? "m7 4 6 6-6 6" : "m13 4-6 6 6 6"}
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="1.8"
+                />
+              </svg>
+            </span>
+            {!sidebarCollapsed && (
+              <span className="lbc-sidebar-toggle-label">Collapse sidebar</span>
+            )}
           </button>
         </div>
         <div
@@ -328,6 +343,7 @@ export function ApplicationShell({
             </nav>
           )}
           <div className="lbc-user-controls">
+            {headerActions && <div className="lbc-header-actions">{headerActions}</div>}
             <div className="lbc-account" title={profile.username || undefined}>
               <span aria-hidden="true" className="lbc-avatar">
                 <span className="lbc-avatar-fallback">{initials(profile)}</span>
@@ -375,8 +391,24 @@ export function ApplicationShell({
         <footer className="lbc-footer">
           {footer ?? (
             <>
-              {footerNote && <span>{footerNote}</span>}
-              <span>© {new Date().getFullYear()}</span>
+              <span className="lbc-footer-brand">
+                <span aria-hidden="true" className="lbc-footer-status" />
+                <span className="lbc-footer-brand-copy">
+                  <strong>{appName}</strong>
+                  <small>Private administration workspace</small>
+                </span>
+              </span>
+              <div className="lbc-footer-meta">
+                <span className="lbc-footer-protection">
+                  <svg aria-hidden="true" fill="none" viewBox="0 0 16 16">
+                    <path d="M8 1.5 13 3.4v3.8c0 3.2-2 5.8-5 7.3-3-1.5-5-4.1-5-7.3V3.4l5-1.9Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.3" />
+                    <path d="m5.8 7.8 1.5 1.5 3-3.2" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.3" />
+                  </svg>
+                  <span>Protected by Cloudflare Access</span>
+                </span>
+                {footerNote && <span className="lbc-footer-note">{footerNote}</span>}
+                <span>© {new Date().getFullYear()} {appName}</span>
+              </div>
             </>
           )}
         </footer>

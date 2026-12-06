@@ -25,6 +25,8 @@ export {
   type NoticeTone,
 } from "./components/notice.js";
 export { Modal, type ModalProps } from "./components/modal.js";
+export { NotificationBell } from "./components/notification-bell.js";
+export { MarkAllNotificationsRead } from "./components/mark-all-notifications-read.js";
 export { PageHeader, type PageHeaderProps } from "./components/page-header.js";
 export { Pagination, type PaginationProps } from "./components/pagination.js";
 export {
