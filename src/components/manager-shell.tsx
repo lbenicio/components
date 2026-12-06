@@ -378,6 +378,10 @@ export function ApplicationShell({
               items={[
                 { href: "/account", label: "Account" },
                 {
+                  href: "https://lbenicio.cloudflareaccess.com",
+                  label: "Cloudflare dashboard",
+                },
+                {
                   href: "/cdn-cgi/access/logout",
                   label: "Log out",
                   tone: "danger",

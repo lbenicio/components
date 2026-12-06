@@ -1,6 +1,6 @@
 {
   "name": "@lbenicio/components",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Accessible, framework-neutral React components for web applications.",
   "license": "GPL-3.0-only",
   "scripts": {
@@ -12,10 +12,12 @@
   },
   "devDependencies": {
     "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "typescript": "7.0.2"
   },
   "peerDependencies": {
-    "react": ">=18.2.0 <20.0.0"
+    "react": ">=18.2.0 <20.0.0",
+    "react-dom": ">=18.2.0 <20.0.0"
   },
   "type": "module",
   "main": "./dist/index.js",

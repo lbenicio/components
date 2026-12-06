@@ -6,6 +6,16 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-06
+
+### Added
+
+- Add a Cloudflare Access dashboard link to the shared account dropdown.
+
+### Fixed
+
+- Declare the `react-dom` peer and type dependencies required to build the package.
+
 ## [0.4.1] - 2026-12-06
 
 ### Added
@@ -67,7 +77,8 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 - Add TypeScript declaration builds, package metadata, documentation, and a quality workflow for the public package.
 - Add a persisted sidebar collapse control and move the theme selector into the shell header.
 
-[Unreleased]: https://github.com/lbenicio/components/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/lbenicio/components/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/lbenicio/components/compare/v0.4.2...v0.4.3
 [0.4.1]: https://github.com/lbenicio/components/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/lbenicio/components/compare/v0.3.1...v0.4.0
 [0.3.2]: https://github.com/lbenicio/components/compare/v0.3.1...v0.3.2
