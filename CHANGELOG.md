@@ -6,6 +6,17 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-06
+
+### Added
+
+- Add an accessible, viewport-positioned dropdown menu for shared account and row actions.
+- Link the signed-in user pill to a dedicated account page in consuming applications.
+
+### Changed
+
+- Use neutral charcoal surfaces for the dark theme.
+
 ## [0.3.1] - 2026-12-06
 
 ### Changed
@@ -44,7 +55,8 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 - Add TypeScript declaration builds, package metadata, documentation, and a quality workflow for the public package.
 - Add a persisted sidebar collapse control and move the theme selector into the shell header.
 
-[Unreleased]: https://github.com/lbenicio/components/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/lbenicio/components/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/lbenicio/components/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/lbenicio/components/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/lbenicio/components/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/lbenicio/components/releases/tag/v0.2.0

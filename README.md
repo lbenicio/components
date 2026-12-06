@@ -4,10 +4,10 @@ Shared, accessible React components for the lbenicio web applications. The packa
 
 ## Installation
 
-The `0.2.0` release is prepared in this repository. After publishing it, install with:
+Install the published package with:
 
 ```sh
-npm install @lbenicio/components@0.2.0
+npm install @lbenicio/components@0.3.2
 ```
 
 React 18.2 and React 19 are supported as peer dependencies. The consuming application supplies React and its router.
@@ -127,7 +127,9 @@ The profile fields are display-only. Continue to enforce authentication and auth
 - `FilterBar` and `FilterActions` for URL-backed search and filtering forms.
 - `Table` primitives and `SortableHeader` for semantic, accessible lists.
 - `Pagination` for URL-backed previous/next navigation and result counts.
-- `ApplicationShell` (`ManagerShell` alias) for reusable navigation, theming, and account layout.
+- `ApplicationShell` (`ManagerShell` alias) for reusable navigation, theming, and account controls.
+- `DropdownMenu` for accessible menus that stay visible above scrolling containers.
+- `AccountProfile` for displaying a user profile from verified identity claims.
 
 Components accept native element props where useful. Buttons default to `type="button"`; submit buttons should set `type="submit"`. Sort and pagination URLs are provided by the app so query parameters and routing rules remain owned by the app.
 

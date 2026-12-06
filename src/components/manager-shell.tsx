@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { classNames } from "../lib/class-names.js";
+import { DropdownMenu } from "./dropdown-menu.js";
 import { AppLink, type LinkComponent } from "./link.js";
 
 export type ThemeMode = "light" | "dark" | "system";
@@ -17,6 +18,13 @@ export type ThemeMode = "light" | "dark" | "system";
 export interface ManagerProfile {
   name: string;
   email?: string | null;
+  emailVerified?: boolean | null;
+  expiresAt?: number | null;
+  authenticationMethods?: readonly string[];
+  identityProvider?: string | null;
+  issuedAt?: number | null;
+  issuer?: string | null;
+  subject?: string | null;
   username?: string | null;
   picture?: string | null;
 }
@@ -365,26 +373,36 @@ export function ApplicationShell({
                 </button>
               ))}
             </div>
-            <div className="lbc-account" title={profile.username || undefined}>
-              <span aria-hidden="true" className="lbc-avatar">
-                <span className="lbc-avatar-fallback">{initials(profile)}</span>
-                {profile.picture && (
-                  <img
-                    alt=""
-                    className="lbc-avatar-image"
-                    referrerPolicy="no-referrer"
-                    src={profile.picture}
-                    onError={(event) => {
-                      event.currentTarget.hidden = true;
-                    }}
-                  />
-                )}
-              </span>
-              <span className="lbc-account-details">
-                <strong>{displayName}</strong>
-                {profile.email && <small>{profile.email}</small>}
-              </span>
-            </div>
+            <DropdownMenu
+              ariaLabel={`Account menu for ${displayName}`}
+              items={[{ href: "/account", label: "Account" }]}
+              linkComponent={linkComponent}
+              menuLabel="Account options"
+              trigger={
+                <>
+                  <span aria-hidden="true" className="lbc-avatar">
+                    <span className="lbc-avatar-fallback">{initials(profile)}</span>
+                    {profile.picture && (
+                      <img
+                        alt=""
+                        className="lbc-avatar-image"
+                        referrerPolicy="no-referrer"
+                        src={profile.picture}
+                        onError={(event) => {
+                          event.currentTarget.hidden = true;
+                        }}
+                      />
+                    )}
+                  </span>
+                  <span className="lbc-account-details">
+                    <strong>{displayName}</strong>
+                    {profile.email && <small>{profile.email}</small>}
+                  </span>
+                  <span aria-hidden="true" className="lbc-account-chevron">⌄</span>
+                </>
+              }
+              triggerClassName="lbc-account"
+            />
           </div>
         </header>
         <div className="lbc-content">{children}</div>

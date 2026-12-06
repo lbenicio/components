@@ -26,6 +26,12 @@ export {
 } from "./components/notice.js";
 export { Modal, type ModalProps } from "./components/modal.js";
 export { NotificationBell } from "./components/notification-bell.js";
+export { AccountProfile } from "./components/account-profile.js";
+export {
+  DropdownMenu,
+  type DropdownMenuItem,
+  type DropdownMenuProps,
+} from "./components/dropdown-menu.js";
 export { MarkAllNotificationsRead } from "./components/mark-all-notifications-read.js";
 export { PageHeader, type PageHeaderProps } from "./components/page-header.js";
 export { Pagination, type PaginationProps } from "./components/pagination.js";

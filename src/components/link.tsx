@@ -1,6 +1,7 @@
 import {
   createElement,
   type ComponentType,
+  type AriaRole,
   type MouseEventHandler,
   type ReactNode,
 } from "react";
@@ -11,6 +12,8 @@ export interface LinkProps {
   children?: ReactNode;
   "aria-label"?: string;
   "aria-current"?: "page";
+  role?: AriaRole;
+  tabIndex?: number;
   rel?: string;
   title?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
