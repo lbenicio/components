@@ -6,6 +6,13 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-06
+
+### Changed
+
+- Move the theme selector to the left of the user profile in the application header.
+- Remove the Cloudflare Access badge from the shared footer.
+
 ## [0.3.0] - 2026-12-06
 
 ### Added
@@ -37,7 +44,8 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 - Add TypeScript declaration builds, package metadata, documentation, and a quality workflow for the public package.
 - Add a persisted sidebar collapse control and move the theme selector into the shell header.
 
-[Unreleased]: https://github.com/lbenicio/components/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/lbenicio/components/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/lbenicio/components/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/lbenicio/components/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/lbenicio/components/releases/tag/v0.2.0
 [0.1.0]: https://github.com/lbenicio/components/releases/tag/v0.1.0

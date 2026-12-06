@@ -344,26 +344,6 @@ export function ApplicationShell({
           )}
           <div className="lbc-user-controls">
             {headerActions && <div className="lbc-header-actions">{headerActions}</div>}
-            <div className="lbc-account" title={profile.username || undefined}>
-              <span aria-hidden="true" className="lbc-avatar">
-                <span className="lbc-avatar-fallback">{initials(profile)}</span>
-                {profile.picture && (
-                  <img
-                    alt=""
-                    className="lbc-avatar-image"
-                    referrerPolicy="no-referrer"
-                    src={profile.picture}
-                    onError={(event) => {
-                      event.currentTarget.hidden = true;
-                    }}
-                  />
-                )}
-              </span>
-              <span className="lbc-account-details">
-                <strong>{displayName}</strong>
-                {profile.email && <small>{profile.email}</small>}
-              </span>
-            </div>
             <div
               aria-label="Color theme"
               className="lbc-header-theme-picker"
@@ -385,6 +365,26 @@ export function ApplicationShell({
                 </button>
               ))}
             </div>
+            <div className="lbc-account" title={profile.username || undefined}>
+              <span aria-hidden="true" className="lbc-avatar">
+                <span className="lbc-avatar-fallback">{initials(profile)}</span>
+                {profile.picture && (
+                  <img
+                    alt=""
+                    className="lbc-avatar-image"
+                    referrerPolicy="no-referrer"
+                    src={profile.picture}
+                    onError={(event) => {
+                      event.currentTarget.hidden = true;
+                    }}
+                  />
+                )}
+              </span>
+              <span className="lbc-account-details">
+                <strong>{displayName}</strong>
+                {profile.email && <small>{profile.email}</small>}
+              </span>
+            </div>
           </div>
         </header>
         <div className="lbc-content">{children}</div>
@@ -399,13 +399,6 @@ export function ApplicationShell({
                 </span>
               </span>
               <div className="lbc-footer-meta">
-                <span className="lbc-footer-protection">
-                  <svg aria-hidden="true" fill="none" viewBox="0 0 16 16">
-                    <path d="M8 1.5 13 3.4v3.8c0 3.2-2 5.8-5 7.3-3-1.5-5-4.1-5-7.3V3.4l5-1.9Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.3" />
-                    <path d="m5.8 7.8 1.5 1.5 3-3.2" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.3" />
-                  </svg>
-                  <span>Protected by Cloudflare Access</span>
-                </span>
                 {footerNote && <span className="lbc-footer-note">{footerNote}</span>}
                 <span>© {new Date().getFullYear()} {appName}</span>
               </div>

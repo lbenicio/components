@@ -489,17 +489,6 @@
   margin: 0 3px;
   width: 7px;
 }
-.lbc-footer-protection {
-  align-items: center;
-  background: var(--lbc-primary-soft);
-  border: 1px solid color-mix(in srgb, var(--lbc-primary) 20%, var(--lbc-line));
-  border-radius: 999px;
-  color: var(--lbc-primary-strong);
-  display: inline-flex;
-  gap: 6px;
-  padding: 5px 9px;
-}
-.lbc-footer-protection svg { height: 14px; width: 14px; }
 .lbc-footer-note { color: var(--lbc-ink); }
 :root[data-theme="dark"] .lbc-sidebar {
   background: #0c222d;
