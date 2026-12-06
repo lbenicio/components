@@ -28,6 +28,11 @@ export { Modal, type ModalProps } from "./components/modal.js";
 export { PageHeader, type PageHeaderProps } from "./components/page-header.js";
 export { Pagination, type PaginationProps } from "./components/pagination.js";
 export {
+  SearchableDropdown,
+  type SearchableDropdownOption,
+  type SearchableDropdownProps,
+} from "./components/searchable-dropdown.js";
+export {
   SortableHeader,
   Table,
   TableBody,

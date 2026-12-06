@@ -328,6 +328,26 @@ export function ApplicationShell({
             </nav>
           )}
           <div className="lbc-user-controls">
+            <div className="lbc-account" title={profile.username || undefined}>
+              <span aria-hidden="true" className="lbc-avatar">
+                <span className="lbc-avatar-fallback">{initials(profile)}</span>
+                {profile.picture && (
+                  <img
+                    alt=""
+                    className="lbc-avatar-image"
+                    referrerPolicy="no-referrer"
+                    src={profile.picture}
+                    onError={(event) => {
+                      event.currentTarget.hidden = true;
+                    }}
+                  />
+                )}
+              </span>
+              <span className="lbc-account-details">
+                <strong>{displayName}</strong>
+                {profile.email && <small>{profile.email}</small>}
+              </span>
+            </div>
             <div
               aria-label="Color theme"
               className="lbc-header-theme-picker"
@@ -348,26 +368,6 @@ export function ApplicationShell({
                   </span>
                 </button>
               ))}
-            </div>
-            <div className="lbc-account" title={profile.username || undefined}>
-              <span aria-hidden="true" className="lbc-avatar">
-                <span className="lbc-avatar-fallback">{initials(profile)}</span>
-                {profile.picture && (
-                  <img
-                    alt=""
-                    className="lbc-avatar-image"
-                    referrerPolicy="no-referrer"
-                    src={profile.picture}
-                    onError={(event) => {
-                      event.currentTarget.hidden = true;
-                    }}
-                  />
-                )}
-              </span>
-              <span className="lbc-account-details">
-                <strong>{displayName}</strong>
-                {profile.email && <small>{profile.email}</small>}
-              </span>
             </div>
           </div>
         </header>

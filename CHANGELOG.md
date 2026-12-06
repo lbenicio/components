@@ -9,6 +9,13 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 ### Added
 
 - Build package artifacts when installing the component library from its public Git repository.
+- Add a searchable, scrollable dropdown for long option lists.
+- Add page-size controls to the shared pagination component.
+
+### Changed
+
+- Center shared modal dialogs and keep filter search fields alongside the filters.
+- Place the theme selector beside the signed-in user in the application header.
 
 ## [0.2.0] - 2026-12-05
 

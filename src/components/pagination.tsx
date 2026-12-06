@@ -6,6 +6,8 @@ export interface PaginationProps {
   totalItems: number;
   totalPages: number;
   hrefForPage: (page: number) => string;
+  hrefForPageSize?: (pageSize: number) => string;
+  pageSizeOptions?: readonly number[];
   label?: string;
   linkComponent?: LinkComponent;
 }
@@ -13,8 +15,10 @@ export interface PaginationProps {
 export function Pagination({
   currentPage,
   hrefForPage,
+  hrefForPageSize,
   label = "Pages",
   linkComponent,
+  pageSizeOptions = [10, 25, 50, 100],
   pageSize,
   totalItems,
   totalPages,
@@ -71,6 +75,30 @@ export function Pagination({
           </AppLink>
         )}
       </div>
+      {hrefForPageSize && (
+        <div aria-label="Rows per page" className="lbc-pagination-size">
+          <span>Rows per page</span>
+          <div className="lbc-pagination-size-options">
+            {pageSizeOptions.map((size) =>
+              size === safePageSize ? (
+                <span aria-current="true" className="lbc-page-size-current" key={size}>
+                  {size}
+                </span>
+              ) : (
+                <AppLink
+                  aria-label={`Show ${size} rows per page`}
+                  className="lbc-page-size-link"
+                  component={linkComponent}
+                  href={hrefForPageSize(size)}
+                  key={size}
+                >
+                  {size}
+                </AppLink>
+              ),
+            )}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
