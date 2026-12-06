@@ -375,7 +375,14 @@ export function ApplicationShell({
             </div>
             <DropdownMenu
               ariaLabel={`Account menu for ${displayName}`}
-              items={[{ href: "/account", label: "Account" }]}
+              items={[
+                { href: "/account", label: "Account" },
+                {
+                  href: "/cdn-cgi/access/logout",
+                  label: "Log out",
+                  tone: "danger",
+                },
+              ]}
               linkComponent={linkComponent}
               menuLabel="Account options"
               trigger={
