@@ -6,6 +6,10 @@ Full changelog: <https://github.com/lbenicio/components/commits/main>
 
 ## [Unreleased]
 
+### Added
+
+- Build package artifacts when installing the component library from its public Git repository.
+
 ## [0.2.0] - 2026-12-05
 
 ### Changed
